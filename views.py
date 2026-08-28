@@ -1,4 +1,4 @@
-from utils import load_data, load_template, adiciona_nota, apaga_nota,busca_nota,atualiza_nota
+from utils import load_data, load_template, adiciona_nota, apaga_nota,busca_nota,atualiza_nota,alterna_favorita
 from flask import render_template_string
 
 def index():
@@ -7,8 +7,8 @@ def index():
     cores = ['amarelo', 'azul', 'rosa','verde','laranja']
 
     notes_li = [
-        note_template.format(id=dados['id'],title=dados['titulo'], details=dados['detalhes'],color=cores[i%len(cores)]
-                             )
+        note_template.format(id=dados['id'],title=dados['titulo'], details=dados['detalhes'],color=cores[i%len(cores)],favorite_icon='★' if dados['favorita'] else '☆')
+                             
         for i, dados in enumerate(load_data())
     ]
     notes = '\n'.join(notes_li)
@@ -36,3 +36,6 @@ def update_page(note_id):
 
 def update(note_id, titulo, detalhes):
     atualiza_nota(note_id, titulo, detalhes)
+
+def favorite(note_id):
+    alterna_favorita(note_id)

@@ -7,6 +7,7 @@ class Note:
     id: int
     title: str
     content: str
+    favorite: bool = False
 
 def cria_banco():
     conexao = sqlite3.connect('banco.db')
@@ -15,9 +16,16 @@ def cria_banco():
         CREATE TABLE IF NOT EXISTS note (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             title TEXT NOT NULL,
-            content TEXT NOT NULL
+            content TEXT NOT NULL,
+            favorite INTEGER NOT NULL DEFAULT 0
         )
     ''')
+    cursor.execute('PRAGMA table_info(note)')
+    colunas = [coluna[1] for coluna in cursor.fetchall()]
+
+    if 'favorite' not in colunas:
+        cursor.execute('ALTER TABLE note ADD COLUMN favorite INTEGER NOT NULL DEFAULT 0')
+
     conexao.commit()
     conexao.close()
 
@@ -27,7 +35,7 @@ def load_data():
     conexao = sqlite3.connect('banco.db')
     cursor = conexao.cursor()
 
-    cursor.execute('SELECT id, title, content FROM note')
+    cursor.execute('SELECT id, title, content, favorite FROM note ORDER BY favorite DESC, id ASC')
     resultados = cursor.fetchall()
 
     conexao.close()
@@ -36,9 +44,10 @@ def load_data():
         {
             'id': note_id,
             'titulo': title,
-            'detalhes': content
+            'detalhes': content,
+            'favorita': bool(favorite)
         }
-        for note_id, title, content in resultados
+        for note_id, title, content, favorite in resultados
 
     ]
 
@@ -78,7 +87,7 @@ def busca_nota(note_id):
     cursor = conexao.cursor()
 
     cursor.execute(
-        'SELECT id, title, content FROM note WHERE id = ?',
+        'SELECT id, title, content, favorite FROM note WHERE id = ?',
         (note_id,)
     )
     resultado = cursor.fetchone()
@@ -86,7 +95,7 @@ def busca_nota(note_id):
     conexao.close()
 
     if resultado:
-        return Note(id=resultado[0], title=resultado[1], content=resultado[2])
+        return Note(id=resultado[0], title=resultado[1], content=resultado[2], favorite=bool(resultado[3]))
     return None
 
 def atualiza_nota(note_id, titulo, detalhes):
@@ -101,6 +110,24 @@ def atualiza_nota(note_id, titulo, detalhes):
         ''',
         (titulo, detalhes, note_id)
     )
+
+    conexao.commit()
+    conexao.close()
+
+def alterna_favorita(note_id):
+    cria_banco()
+
+    conexao = sqlite3.connect('banco.db')
+    cursor = conexao.cursor()
+
+    cursor.execute('''
+        UPDATE note
+        SET favorite = CASE
+            WHEN favorite = 1 THEN 0
+            ELSE 1
+        END
+        WHERE id = ?
+    ''', (note_id,))
 
     conexao.commit()
     conexao.close()
