@@ -1,4 +1,4 @@
-from utils import load_data, load_template, adiciona_nota
+from utils import load_data, load_template, adiciona_nota, apaga_nota
 from flask import render_template_string
 
 def index():
@@ -7,7 +7,7 @@ def index():
     cores = ['amarelo', 'azul', 'rosa','verde','laranja']
 
     notes_li = [
-        note_template.format(title=dados['titulo'], details=dados['detalhes'],color=cores[i%len(cores)]
+        note_template.format(id=dados['id'],title=dados['titulo'], details=dados['detalhes'],color=cores[i%len(cores)]
                              )
         for i, dados in enumerate(load_data())
     ]
@@ -20,3 +20,6 @@ def submit(titulo, detalhes):
     params = {'titulo': titulo, 'detalhes': detalhes}
     adiciona_nota(params)
     return params
+
+def delete(note_id):
+    apaga_nota(note_id)

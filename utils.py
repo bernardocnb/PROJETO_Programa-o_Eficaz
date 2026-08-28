@@ -20,17 +20,18 @@ def load_data():
     conexao = sqlite3.connect('banco.db')
     cursor = conexao.cursor()
 
-    cursor.execute('SELECT title, content FROM note')
+    cursor.execute('SELECT id, title, content FROM note')
     resultados = cursor.fetchall()
 
     conexao.close()
 
     notas = [
         {
+            'id': note_id,
             'titulo': title,
             'detalhes': content
         }
-        for title, content in resultados
+        for note_id, title, content in resultados
 
     ]
 
@@ -48,6 +49,18 @@ def adiciona_nota(nova_nota):
     cursor = conexao.cursor()
 
     cursor.execute('INSERT INTO note (title, content) VALUES (?, ?)', (nova_nota['titulo'], nova_nota['detalhes']))
+
+    conexao.commit()
+    conexao.close()
+
+def apaga_nota(note_id):
+    conexao = sqlite3.connect('banco.db')
+    cursor = conexao.cursor()
+
+    cursor.execute(
+        'DELETE FROM note WHERE id = ?',
+        (note_id,)
+    )
 
     conexao.commit()
     conexao.close()

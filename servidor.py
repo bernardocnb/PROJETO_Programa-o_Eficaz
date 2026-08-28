@@ -16,9 +16,14 @@ def submit_form():
 
 @app.route('/')
 def index():
-
     return views.index()
 
+
+
+@app.route('/delete/<int:note_id>')
+def delete_note(note_id):
+    views.delete(note_id)
+    return redirect('/')
 
 if __name__ == '__main__':
     app.run(debug=True)
