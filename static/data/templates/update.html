@@ -19,44 +19,28 @@
     <h1>Editar anotação</h1>
 
     <form action="/update" method="POST">
+        <input
+            type="hidden"
+            name="id"
+            value="{{ note.id }}"
+        >
 
-      <input
-        type="hidden"
-        name="id"
-        value="{{ note.id }}"
-      >
+        <label for="titulo">Título</label>
+        <input
+            id="titulo"
+            type="text"
+            name="titulo"
+            value="{{ note.title }}"
+            required
+        >
 
-      <label for="titulo">Título</label>
+        <label for="detalhes">Conteúdo</label>
+        <textarea
+            id="detalhes"
+            name="detalhes"
+            required
+        >{{ note.content }}</textarea>
 
-      <input
-        id="titulo"
-        type="text"
-        name="titulo"
-        value="{{ note.title }}"
-        required
-      >
-
-      <label for="detalhes">Conteúdo</label>
-
-      <textarea
-        id="detalhes"
-        name="detalhes"
-        required
-      >{{ note.content }}</textarea>
-
-      <button type="submit">Salvar</button>
-
-      <button
-        type="submit"
-        formmethod="GET"
-        formaction="/"
-      >
-        Cancelar
-      </button>
-
-    </form>
-
-  </div>
-
-</body>
-</html>
+        <button type="submit">Salvar</button>
+        <a href="/">Cancelar</a>
+        </form>
