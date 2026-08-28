@@ -25,5 +25,20 @@ def delete_note(note_id):
     views.delete(note_id)
     return redirect('/')
 
+
+@app.route('/update/<int:note_id>', methods=['GET'])
+def update_page(note_id):
+    return views.update_page(note_id)
+
+@app.route('/update', methods=['POST'])
+def update_note():
+    note_id = request.form.get('id')
+    titulo = request.form.get('titulo')
+    detalhes = request.form.get('detalhes')
+
+    views.update(note_id, titulo, detalhes)
+
+    return redirect('/')
+
 if __name__ == '__main__':
     app.run(debug=True)

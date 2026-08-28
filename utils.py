@@ -1,5 +1,12 @@
 import sqlite3
 from pathlib import Path
+from dataclasses import dataclass
+
+@dataclass
+class Note:
+    id: int
+    title: str
+    content: str
 
 def cria_banco():
     conexao = sqlite3.connect('banco.db')
@@ -60,6 +67,39 @@ def apaga_nota(note_id):
     cursor.execute(
         'DELETE FROM note WHERE id = ?',
         (note_id,)
+    )
+
+    conexao.commit()
+    conexao.close()
+def busca_nota(note_id):
+    cria_banco()
+
+    conexao = sqlite3.connect('banco.db')
+    cursor = conexao.cursor()
+
+    cursor.execute(
+        'SELECT id, title, content FROM note WHERE id = ?',
+        (note_id,)
+    )
+    resultado = cursor.fetchone()
+
+    conexao.close()
+
+    if resultado:
+        return Note(id=resultado[0], title=resultado[1], content=resultado[2])
+    return None
+
+def atualiza_nota(note_id, titulo, detalhes):
+    conexao = sqlite3.connect('banco.db')
+    cursor = conexao.cursor()
+
+    cursor.execute(
+        '''
+        UPDATE note
+        SET title = ?, content = ?
+        WHERE id = ?
+        ''',
+        (titulo, detalhes, note_id)
     )
 
     conexao.commit()

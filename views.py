@@ -1,4 +1,4 @@
-from utils import load_data, load_template, adiciona_nota, apaga_nota
+from utils import load_data, load_template, adiciona_nota, apaga_nota,busca_nota,atualiza_nota
 from flask import render_template_string
 
 def index():
@@ -23,3 +23,16 @@ def submit(titulo, detalhes):
 
 def delete(note_id):
     apaga_nota(note_id)
+
+def update_page(note_id):
+    note = busca_nota(note_id)
+
+    if note is None:
+        return 'Anotação não encontrada', 404
+
+    response = load_template('update.html')
+    return render_template_string(response, note=note)
+
+
+def update(note_id, titulo, detalhes):
+    atualiza_nota(note_id, titulo, detalhes)

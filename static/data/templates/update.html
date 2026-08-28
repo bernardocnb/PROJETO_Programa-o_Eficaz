@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Editar anotação</title>
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='static.css') }}"
+  >
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Editar anotação</h1>
+
+    <form action="/update" method="POST">
+
+      <input
+        type="hidden"
+        name="id"
+        value="{{ note.id }}"
+      >
+
+      <label for="titulo">Título</label>
+
+      <input
+        id="titulo"
+        type="text"
+        name="titulo"
+        value="{{ note.title }}"
+        required
+      >
+
+      <label for="detalhes">Conteúdo</label>
+
+      <textarea
+        id="detalhes"
+        name="detalhes"
+        required
+      >{{ note.content }}</textarea>
+
+      <button type="submit">Salvar</button>
+
+      <button
+        type="submit"
+        formmethod="GET"
+        formaction="/"
+      >
+        Cancelar
+      </button>
+
+    </form>
+
+  </div>
+
+</body>
+</html>
